@@ -5,6 +5,7 @@ import "./globals.css";
 
 import { SITE_URL, organizationSchema, websiteSchema } from "@/lib/seo";
 import JsonLd from "@/components/system/JsonLd";
+import { themeScript } from "@/components/system/theme";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -115,6 +116,11 @@ export default function RootLayout({
       lang="fr"
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
+      <head>
+        {/* Avant toute peinture : sans lui, un visiteur en mode sombre
+            verrait la page clignoter en clair à chaque chargement. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Preloader />

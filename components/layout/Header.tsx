@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { company, homeAnchors, nav } from "@/lib/site";
 import Magnetic from "../system/Magnetic";
+import ThemeToggle from "../system/ThemeToggle";
 import s from "./Header.module.css";
 
 const preview: Record<string, string> = {
@@ -114,6 +115,8 @@ export default function Header() {
             <a href={company.phoneHref} className={`mono ${s.phone}`}>
               {company.phone}
             </a>
+
+            <ThemeToggle />
 
             <Magnetic strength={0.22} radius={40}>
               <button

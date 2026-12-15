@@ -1,5 +1,5 @@
 .section {
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .stack {
@@ -22,7 +22,7 @@
 .tilt {
   display: grid;
   gap: 0;
-  background: var(--paper-2);
+  background: var(--bg-alt);
   border: 1px solid var(--line);
   border-radius: 4px;
   overflow: hidden;
@@ -40,7 +40,7 @@
 }
 
 .cardLink:hover .tilt {
-  background: var(--paper);
+  background: var(--bg);
 }
 
 /* ── Texte ── */
@@ -99,7 +99,7 @@
   gap: 10px;
   font-size: 10px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--fg);
   padding-top: 4px;
 }
 

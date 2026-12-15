@@ -1,5 +1,5 @@
 .section {
-  background: var(--paper);
+  background: var(--bg);
 }
 
 .grid {
@@ -37,12 +37,12 @@
   align-content: start;
   height: 100%;
   padding: clamp(20px, 2.6vw, 34px);
-  background: var(--paper);
+  background: var(--bg);
   transition: background-color 0.45s var(--ease);
 }
 
 .card:hover {
-  background: var(--paper-2);
+  background: var(--bg-alt);
 }
 
 .code {

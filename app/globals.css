@@ -32,6 +32,9 @@
   --line: rgba(13, 13, 16, 0.14);
   --line-soft: rgba(13, 13, 16, 0.08);
 
+  /* Le bandeau se pose sur la page : sa teinte suit le thème. */
+  --header-bg: rgba(239, 235, 227, 0.82);
+
   /* ── Métrique ── */
   --gutter: clamp(20px, 5vw, 88px);
   --rail: 46px;
@@ -44,6 +47,41 @@
   --dur: 0.72s;
 
   color-scheme: light;
+}
+
+/* ══ Thème sombre ════════════════════════════════════════════════
+   Choix explicite du visiteur : le thème clair reste le défaut, y
+   compris lorsque le système est réglé en sombre.
+
+   Seuls les rôles changent ; la matière — chaux, graphite, bleu —
+   reste la même. C'est ce qui laisse `.on-dark` intact : cette classe
+   décrit un chapitre sombre en absolu, et reste donc juste dans les
+   deux thèmes. Elle se contente d'y perdre son effet de contraste,
+   que les surfaces ci-dessous rétablissent en creusant la page.
+   ══════════════════════════════════════════════════════════════ */
+:root[data-theme="dark"] {
+  --bg: #15151a;
+  --bg-alt: #1e1e25;
+  --fg: var(--paper);
+  --fg-mute: rgba(239, 235, 227, 0.6);
+  --fg-faint: rgba(239, 235, 227, 0.32);
+  --line: rgba(239, 235, 227, 0.16);
+  --line-soft: rgba(239, 235, 227, 0.08);
+
+  /* Le bleu assombri n'existait que pour tenir sur la chaux, où le
+     bleu de marque ne monte qu'à 2,5:1. Sur le graphite, le rapport
+     s'inverse : c'est le bleu vif qui porte le contraste. */
+  --hiviz-deep: var(--hiviz);
+
+  --header-bg: rgba(21, 21, 26, 0.82);
+
+  color-scheme: dark;
+}
+
+/* Le basculement se voit : sans transition, la page saute. */
+body,
+.on-dark {
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
 }
 
 /* Chapitres sombres : on inverse les rôles, la matière ne change pas */
@@ -292,10 +330,12 @@ button {
   color: var(--ink);
 }
 
-.on-dark .btn-solid {
+.on-dark .btn-solid,
+:root[data-theme="dark"] .btn-solid {
   color: var(--ink);
 }
-.on-dark .btn-solid::before {
+.on-dark .btn-solid::before,
+:root[data-theme="dark"] .btn-solid::before {
   background: var(--paper);
 }
 

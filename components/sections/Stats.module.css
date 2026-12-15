@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  background: var(--paper);
+  background: var(--bg);
   padding-bottom: clamp(48px, 7vw, 96px);
 }
 
@@ -24,7 +24,7 @@
 }
 
 .item {
-  background: var(--paper);
+  background: var(--bg);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -33,7 +33,7 @@
 }
 
 .item:hover {
-  background: var(--paper-2);
+  background: var(--bg-alt);
 }
 
 .value {
