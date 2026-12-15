@@ -237,6 +237,17 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
+  /*
+   * Fermé, le panneau reste posé sur toute la fenêtre : seuls ses
+   * enfants s'effacent. Un `auto` ici lui donnait donc une barre de
+   * défilement permanente, collée à celle de la page — invisible là où
+   * les barres se superposent au contenu, bien visible sous Windows.
+   * Il ne défile que lorsqu'il est ouvert, sur les écrans courts.
+   */
+  overflow-y: hidden;
+}
+
+.overlay[data-open="true"] .overlayInner {
   overflow-y: auto;
 }
 
